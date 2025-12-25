@@ -111,6 +111,97 @@
             from { transform: translateY(-50px); opacity: 0; }
             to { transform: translateY(0); opacity: 1; }
         }
+        
+        /* Адаптив для планшетов */
+        @media (max-width: 768px) {
+            .search-controls {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .search-controls form {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .search-input, .sort-select {
+                width: 100%;
+                min-width: auto;
+            }
+            
+            .btn-start {
+                width: 100%;
+            }
+        }
+        
+        /* Адаптив для мобильных устройств */
+        @media (max-width: 480px) {
+            .page-title {
+                font-size: 1.8rem;
+                margin-bottom: 15px;
+            }
+            
+            .search-controls {
+                margin-bottom: 15px;
+            }
+            
+            .search-controls form {
+                gap: 8px;
+            }
+            
+            .search-input {
+                padding: 10px 15px;
+                font-size: 0.9rem;
+            }
+            
+            .sort-select {
+                padding: 10px 15px;
+                font-size: 0.9rem;
+                min-width: auto;
+            }
+            
+            .btn-start {
+                padding: 10px 15px;
+                font-size: 0.9rem;
+                white-space: normal;
+                text-align: center;
+            }
+            
+            .workout-card {
+                padding: 15px;
+                padding-top: 50px !important;
+            }
+            
+            .workout-card h3 {
+                font-size: 1.1rem;
+            }
+            
+            .workout-card p {
+                font-size: 0.85rem;
+            }
+            
+            .workout-intensity {
+                top: 10px;
+                right: 10px;
+                padding: 5px 10px;
+                font-size: 0.75em;
+            }
+            
+            .modal-content {
+                width: 95%;
+                padding: 20px;
+                margin: 10% auto;
+            }
+            
+            .modal-info {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            
+            .info-item {
+                padding: 10px;
+            }
+        }
     </style>
 </head>
 <body>

@@ -255,6 +255,132 @@ $current_user = getCurrentUser();
             color: #F57C00;
             margin-bottom: 15px;
         }
+        
+        /* Адаптив для планшетов */
+        @media (max-width: 768px) {
+            .chat-container {
+                height: calc(100vh - 250px);
+                min-height: 500px;
+            }
+            
+            .search-bar {
+                padding: 10px;
+            }
+            
+            .search-input {
+                font-size: 0.9em;
+            }
+            
+            .messages-area {
+                padding: 15px;
+            }
+            
+            .message {
+                gap: 10px;
+            }
+            
+            .message-avatar {
+                width: 35px;
+                height: 35px;
+                font-size: 0.8em;
+            }
+            
+            .message-content {
+                font-size: 0.9em;
+            }
+            
+            .message-form {
+                padding: 15px;
+            }
+            
+            .message-input-group {
+                gap: 8px;
+            }
+            
+            .message-input {
+                padding: 10px 15px;
+                font-size: 0.9em;
+            }
+            
+            .send-btn {
+                padding: 10px 20px;
+                font-size: 0.9em;
+            }
+        }
+        
+        /* Адаптив для мобильных устройств */
+        @media (max-width: 480px) {
+            .chat-container {
+                height: calc(100vh - 200px);
+                min-height: 450px;
+                border-radius: 10px;
+            }
+            
+            .chat-header h1 {
+                font-size: 1.2em;
+            }
+            
+            .online-users {
+                font-size: 0.8em;
+            }
+            
+            .search-bar {
+                padding: 8px;
+            }
+            
+            .search-input {
+                padding: 8px 12px;
+                font-size: 0.85em;
+            }
+            
+            .messages-area {
+                padding: 10px;
+            }
+            
+            .message {
+                gap: 8px;
+                margin-bottom: 15px;
+            }
+            
+            .message-avatar {
+                width: 32px;
+                height: 32px;
+                font-size: 0.75em;
+            }
+            
+            .message-content {
+                font-size: 0.85em;
+            }
+            
+            .message-bubble {
+                padding: 10px 12px;
+            }
+            
+            .message-time {
+                font-size: 0.7em;
+            }
+            
+            .message-form {
+                padding: 10px;
+            }
+            
+            .message-input-group {
+                flex-direction: column;
+                gap: 8px;
+            }
+            
+            .message-input {
+                width: 100%;
+                padding: 10px 12px;
+                font-size: 0.85em;
+            }
+            
+            .send-btn {
+                width: 100%;
+                padding: 12px;
+                font-size: 0.9em;
+            }
+        }
     </style>
 </head>
 <body>

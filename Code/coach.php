@@ -406,6 +406,102 @@ closeDBConnection($conn);
             .message-content {
                 max-width: 85%;
             }
+            
+            .chat-input-form {
+                gap: 8px;
+            }
+            
+            .chat-input {
+                font-size: 0.9em;
+            }
+            
+            .chat-send-btn {
+                padding: 10px 20px;
+                font-size: 0.9em;
+            }
+        }
+        
+        /* Адаптив для мобильных устройств */
+        @media (max-width: 480px) {
+            .coach-info-panel {
+                padding: 15px;
+            }
+            
+            .coach-avatar {
+                width: 100px;
+                height: 100px;
+                font-size: 40px;
+            }
+            
+            .coach-name {
+                font-size: 18px;
+            }
+            
+            .coach-spec {
+                font-size: 13px;
+            }
+            
+            .coach-detail-item {
+                font-size: 13px;
+            }
+            
+            .chat-panel {
+                height: 450px;
+            }
+            
+            .chat-header {
+                padding: 12px 15px;
+                font-size: 16px;
+            }
+            
+            .chat-messages {
+                padding: 15px;
+            }
+            
+            .chat-message {
+                gap: 10px;
+                margin-bottom: 15px;
+            }
+            
+            .message-avatar {
+                width: 35px;
+                height: 35px;
+                font-size: 14px;
+            }
+            
+            .message-content {
+                max-width: 90%;
+                font-size: 0.85em;
+            }
+            
+            .message-bubble {
+                padding: 10px 12px;
+            }
+            
+            .message-time {
+                font-size: 10px;
+            }
+            
+            .chat-input-area {
+                padding: 10px;
+            }
+            
+            .chat-input-form {
+                flex-direction: column;
+                gap: 8px;
+            }
+            
+            .chat-input {
+                width: 100%;
+                padding: 10px 12px;
+                font-size: 0.85em;
+            }
+            
+            .chat-send-btn {
+                width: 100%;
+                padding: 12px;
+                font-size: 0.9em;
+            }
         }
     </style>
 </head>

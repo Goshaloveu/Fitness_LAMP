@@ -764,6 +764,128 @@ closeDBConnection($conn);
         .close-modal:hover {
             color: #000;
         }
+        
+        /* Адаптив для планшетов */
+        @media (max-width: 768px) {
+            .admin-container {
+                padding: 15px;
+            }
+            
+            .tabs {
+                gap: 3px;
+            }
+            
+            .tab-btn {
+                padding: 10px 15px;
+                font-size: 13px;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .data-table {
+                font-size: 12px;
+            }
+            
+            .data-table th,
+            .data-table td {
+                padding: 8px 5px;
+            }
+            
+            .modal-content {
+                width: 95%;
+                padding: 20px;
+            }
+        }
+        
+        /* Адаптив для мобильных устройств */
+        @media (max-width: 480px) {
+            .admin-container {
+                padding: 10px;
+                margin: 10px auto;
+            }
+            
+            .admin-container h1 {
+                font-size: 1.5rem;
+            }
+            
+            .tabs {
+                gap: 2px;
+            }
+            
+            .tab-btn {
+                padding: 8px 10px;
+                font-size: 11px;
+                white-space: nowrap;
+            }
+            
+            .form-section h3,
+            .table-section h3 {
+                font-size: 1.2rem;
+            }
+            
+            .form-grid {
+                gap: 10px;
+            }
+            
+            .form-group label {
+                font-size: 13px;
+            }
+            
+            .form-group input,
+            .form-group select,
+            .form-group textarea {
+                padding: 8px 10px;
+                font-size: 13px;
+            }
+            
+            .btn {
+                padding: 8px 15px;
+                font-size: 13px;
+            }
+            
+            .data-table {
+                font-size: 11px;
+                min-width: 600px;
+            }
+            
+            .data-table th,
+            .data-table td {
+                padding: 6px 4px;
+            }
+            
+            .data-table td img {
+                max-width: 40px;
+                max-height: 40px;
+            }
+            
+            .btn-edit,
+            .btn-danger {
+                padding: 4px 8px;
+                font-size: 11px;
+            }
+            
+            .actions-cell {
+                flex-direction: column;
+                gap: 3px;
+            }
+            
+            .modal-content {
+                width: 95%;
+                padding: 15px;
+                margin: 10% auto;
+            }
+            
+            .modal-header h3 {
+                font-size: 1.2rem;
+            }
+            
+            .message {
+                padding: 10px;
+                font-size: 13px;
+            }
+        }
     </style>
 </head>
 <body>

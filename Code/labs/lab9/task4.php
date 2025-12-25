@@ -251,6 +251,134 @@
             word-wrap: break-word;
             overflow-wrap: break-word;
         }
+        
+        /* Адаптив для планшетов */
+        @media (max-width: 768px) {
+            .crud-section {
+                padding: 20px;
+            }
+            
+            .form-container {
+                padding: 20px;
+            }
+            
+            .form-row input,
+            .form-row select,
+            .form-row textarea {
+                max-width: 100%;
+            }
+            
+            .data-table-wrapper {
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+            
+            .data-table {
+                min-width: 800px;
+            }
+            
+            .btn-group {
+                flex-direction: column;
+            }
+            
+            .btn-primary {
+                width: 100%;
+            }
+        }
+        
+        /* Адаптив для мобильных устройств */
+        @media (max-width: 480px) {
+            .page-title {
+                font-size: 1.8rem;
+            }
+            
+            .crud-section {
+                padding: 15px;
+            }
+            
+            .crud-section h2 {
+                font-size: 1.5rem;
+            }
+            
+            .table-selector {
+                padding: 15px;
+            }
+            
+            .table-selector h3 {
+                font-size: 1rem;
+                margin-bottom: 10px;
+            }
+            
+            .table-btn {
+                padding: 10px 15px;
+                margin: 3px;
+                font-size: 0.85rem;
+                display: inline-block;
+            }
+            
+            .form-container {
+                padding: 15px;
+            }
+            
+            .form-container h3 {
+                font-size: 1.1rem;
+            }
+            
+            .form-row {
+                margin: 12px 0;
+            }
+            
+            .form-row label {
+                font-size: 0.9rem;
+            }
+            
+            .form-row input,
+            .form-row select,
+            .form-row textarea {
+                padding: 10px;
+                font-size: 0.9rem;
+            }
+            
+            .data-table {
+                min-width: 700px;
+                font-size: 0.75em;
+            }
+            
+            .data-table th,
+            .data-table td {
+                padding: 8px 5px;
+            }
+            
+            .action-btn {
+                padding: 4px 8px;
+                font-size: 0.75em;
+                margin: 2px 1px;
+            }
+            
+            .btn-primary {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+            
+            .message {
+                padding: 12px;
+                font-size: 0.9rem;
+            }
+            
+            .modal-content {
+                width: 95%;
+                padding: 20px;
+                margin: 5% auto;
+            }
+            
+            .modal-header h2 {
+                font-size: 1.3rem;
+            }
+            
+            .preview-text {
+                max-width: 150px;
+            }
+        }
     </style>
 </head>
 <body>

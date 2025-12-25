@@ -263,6 +263,128 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['password'])) {
             .pros-cons {
                 grid-template-columns: 1fr;
             }
+            
+            .hash-generator {
+                padding: 30px;
+            }
+            
+            .hash-header {
+                padding: 20px;
+            }
+            
+            .hash-header h1 {
+                font-size: 1.5em;
+            }
+            
+            .hash-form {
+                padding: 20px;
+            }
+            
+            .comparison-table {
+                font-size: 0.85em;
+            }
+            
+            .comparison-table th,
+            .comparison-table td {
+                padding: 8px;
+            }
+        }
+        
+        /* Адаптив для мобильных устройств */
+        @media (max-width: 480px) {
+            .hash-generator {
+                padding: 20px;
+            }
+            
+            .hash-header {
+                padding: 15px;
+            }
+            
+            .hash-header h1 {
+                font-size: 1.3em;
+            }
+            
+            .hash-header p {
+                font-size: 0.85em;
+            }
+            
+            .hash-form {
+                padding: 15px;
+            }
+            
+            .form-group label {
+                font-size: 1em;
+            }
+            
+            .form-group input {
+                padding: 12px;
+                font-size: 0.9em;
+            }
+            
+            .btn-generate {
+                padding: 12px 30px;
+                font-size: 1em;
+            }
+            
+            .hash-result {
+                padding: 15px;
+            }
+            
+            .hash-result h3 {
+                font-size: 1em;
+            }
+            
+            .hash-output {
+                padding: 10px;
+                font-size: 0.75em;
+                word-break: break-all;
+            }
+            
+            .copy-btn {
+                position: static;
+                display: block;
+                width: 100%;
+                margin-top: 10px;
+                padding: 8px;
+            }
+            
+            .info-section {
+                padding: 20px;
+            }
+            
+            .info-section h2 {
+                font-size: 1.3em;
+            }
+            
+            .info-section h3 {
+                font-size: 1.1em;
+            }
+            
+            .info-section p,
+            .info-section ul {
+                font-size: 0.9em;
+            }
+            
+            .comparison-table {
+                font-size: 0.75em;
+            }
+            
+            .comparison-table th,
+            .comparison-table td {
+                padding: 6px 4px;
+            }
+            
+            .pros, .cons {
+                padding: 15px;
+            }
+            
+            .pros h4, .cons h4 {
+                font-size: 1em;
+            }
+            
+            .pros ul, .cons ul {
+                font-size: 0.85em;
+            }
         }
     </style>
 </head>
