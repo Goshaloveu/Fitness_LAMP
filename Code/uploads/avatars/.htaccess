@@ -1,0 +1,12 @@
+# Разрешаем доступ к изображениям
+<FilesMatch "\.(jpg|jpeg|png|gif|webp)$">
+    Order Allow,Deny
+    Allow from all
+</FilesMatch>
+
+# Запрещаем выполнение PHP в этой папке
+<FilesMatch "\.php$">
+    Order Deny,Allow
+    Deny from all
+</FilesMatch>
+
