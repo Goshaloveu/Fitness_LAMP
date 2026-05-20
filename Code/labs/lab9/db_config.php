@@ -4,11 +4,11 @@
  * Лабораторная работа 9
  */
 
-// Параметры подключения к БД
-define('DB_HOST', 'localhost');
-define('DB_NAME', 'new_base');
-define('DB_USER', 'root');
-define('DB_PASS', '');
+// Параметры подключения к БД (можно переопределить через переменные окружения)
+define('DB_HOST', getenv('DB_HOST') ?: 'localhost');
+define('DB_NAME', getenv('DB_NAME') ?: 'new_base');
+define('DB_USER', getenv('DB_USER') ?: 'root');
+define('DB_PASS', getenv('DB_PASS') ?: '');
 define('DB_CHARSET', 'utf8mb4');
 
 /**
