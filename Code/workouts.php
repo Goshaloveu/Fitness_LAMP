@@ -229,9 +229,9 @@
     }
     
     $query = "SELECT w.*, c.CATEGORY_NAME, t.SURNAME, t.NAME as TRAINER_NAME 
-              FROM WORKOUTS w 
-              LEFT JOIN WORKOUT_CATEGORIES c ON w.CATEGORY_ID = c.CATEGORY_ID
-              LEFT JOIN TRAINERS t ON w.TRAINER_ID = t.TRAINER_ID
+              FROM workouts w 
+              LEFT JOIN workout_categories c ON w.CATEGORY_ID = c.CATEGORY_ID
+              LEFT JOIN trainers t ON w.TRAINER_ID = t.TRAINER_ID
               $where
               ORDER BY w.CREATED_DATE $order";
     $result = executeQuery($conn, $query);

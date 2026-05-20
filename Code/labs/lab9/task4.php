@@ -410,7 +410,7 @@
                 $trainer_id = (int)$_POST['trainer_id'];
                 $color_tag = $conn->real_escape_string($_POST['color_tag']);
                 
-                $query = "INSERT INTO WORKOUTS 
+                $query = "INSERT INTO workouts 
                          (WORKOUT_NAME, DURATION, WORKOUT_TYPE, DIFFICULTY_LEVEL, TARGET_MUSCLES, 
                           INTENSITY, DESCRIPTION, CATEGORY_ID, TRAINER_ID, COLOR_TAG) 
                          VALUES ('$workout_name', $duration, '$workout_type', '$difficulty_level', 
@@ -433,7 +433,7 @@
                 $category = $conn->real_escape_string($_POST['category']);
                 $preview_text = $conn->real_escape_string($_POST['preview_text']);
                 
-                $query = "INSERT INTO BLOG_POSTS 
+                $query = "INSERT INTO blog_posts 
                          (TITLE, CONTENT, AUTHOR_ID, CATEGORY, PREVIEW_TEXT) 
                          VALUES ('$title', '$content', $author_id, '$category', '$preview_text')";
                 
@@ -456,7 +456,7 @@
                 $email = $conn->real_escape_string($_POST['email']);
                 $description = $conn->real_escape_string($_POST['description']);
                 
-                $query = "INSERT INTO TRAINERS 
+                $query = "INSERT INTO trainers 
                          (SURNAME, NAME, PATRONYMIC, SPECIALIZATION, EXPERIENCE, PHONE, EMAIL, DESCRIPTION) 
                          VALUES ('$surname', '$name', '$patronymic', '$specialization', $experience, 
                                 '$phone', '$email', '$description')";
@@ -480,7 +480,7 @@
                 $is_admin = isset($_POST['is_admin']) ? 1 : 0;
                 $trainer_id = !empty($_POST['trainer_id']) ? (int)$_POST['trainer_id'] : 'NULL';
                 
-                $query = "INSERT INTO USERS 
+                $query = "INSERT INTO users 
                          (SURNAME, NAME, PATRONYMIC, EMAIL, PASSWORD_HASH, PHONE, IS_ADMIN, TRAINER_ID) 
                          VALUES ('$surname', '$name', '$patronymic', '$email', '$password', '$phone', $is_admin, $trainer_id)";
                 
@@ -498,7 +498,7 @@
                 $description = $conn->real_escape_string($_POST['description']);
                 $color_code = $conn->real_escape_string($_POST['color_code']);
                 
-                $query = "INSERT INTO WORKOUT_CATEGORIES (CATEGORY_NAME, DESCRIPTION, COLOR_CODE) 
+                $query = "INSERT INTO workout_categories (CATEGORY_NAME, DESCRIPTION, COLOR_CODE) 
                          VALUES ('$category_name', '$description', '$color_code')";
                 
                 if ($conn->query($query)) {
@@ -515,7 +515,7 @@
                 $user_id = (int)$_POST['user_id'];
                 $comment_text = $conn->real_escape_string($_POST['comment_text']);
                 
-                $query = "INSERT INTO BLOG_COMMENTS (POST_ID, USER_ID, COMMENT_TEXT) 
+                $query = "INSERT INTO blog_comments (POST_ID, USER_ID, COMMENT_TEXT) 
                          VALUES ($post_id, $user_id, '$comment_text')";
                 
                 if ($conn->query($query)) {
@@ -533,7 +533,7 @@
                 $message_text = $conn->real_escape_string($_POST['message_text']);
                 $is_from_trainer = isset($_POST['is_from_trainer']) ? 1 : 0;
                 
-                $query = "INSERT INTO MESSAGES (USER_ID, TRAINER_ID, MESSAGE_TEXT, IS_FROM_TRAINER) 
+                $query = "INSERT INTO messages (USER_ID, TRAINER_ID, MESSAGE_TEXT, IS_FROM_TRAINER) 
                          VALUES ($user_id, $trainer_id, '$message_text', $is_from_trainer)";
                 
                 if ($conn->query($query)) {
@@ -560,7 +560,7 @@
                 $trainer_id = (int)$_POST['trainer_id'];
                 $color_tag = $conn->real_escape_string($_POST['color_tag']);
                 
-                $query = "UPDATE WORKOUTS SET 
+                $query = "UPDATE workouts SET 
                          WORKOUT_NAME='$workout_name', DURATION=$duration, WORKOUT_TYPE='$workout_type',
                          DIFFICULTY_LEVEL='$difficulty_level', TARGET_MUSCLES='$target_muscles', INTENSITY=$intensity,
                          DESCRIPTION='$description', CATEGORY_ID=$category_id, TRAINER_ID=$trainer_id, COLOR_TAG='$color_tag'
@@ -583,7 +583,7 @@
                 $category = $conn->real_escape_string($_POST['category']);
                 $preview_text = $conn->real_escape_string($_POST['preview_text']);
                 
-                $query = "UPDATE BLOG_POSTS SET 
+                $query = "UPDATE blog_posts SET 
                          TITLE='$title', CONTENT='$content', AUTHOR_ID=$author_id,
                          CATEGORY='$category', PREVIEW_TEXT='$preview_text'
                          WHERE POST_ID=$id";
@@ -608,7 +608,7 @@
                 $email = $conn->real_escape_string($_POST['email']);
                 $description = $conn->real_escape_string($_POST['description']);
                 
-                $query = "UPDATE TRAINERS SET 
+                $query = "UPDATE trainers SET 
                          SURNAME='$surname', NAME='$name', PATRONYMIC='$patronymic',
                          SPECIALIZATION='$specialization', EXPERIENCE=$experience, PHONE='$phone',
                          EMAIL='$email', DESCRIPTION='$description'
@@ -636,13 +636,13 @@
                 // Обновляем пароль только если он указан
                 if (!empty($_POST['password'])) {
                     $password_hash = password_hash($_POST['password'], PASSWORD_DEFAULT);
-                    $query = "UPDATE USERS SET 
+                    $query = "UPDATE users SET 
                              SURNAME='$surname', NAME='$name', PATRONYMIC='$patronymic',
                              EMAIL='$email', PASSWORD_HASH='$password_hash', PHONE='$phone',
                              IS_ADMIN=$is_admin, TRAINER_ID=$trainer_id
                              WHERE USER_ID=$id";
                 } else {
-                    $query = "UPDATE USERS SET 
+                    $query = "UPDATE users SET 
                              SURNAME='$surname', NAME='$name', PATRONYMIC='$patronymic',
                              EMAIL='$email', PHONE='$phone', IS_ADMIN=$is_admin, TRAINER_ID=$trainer_id
                              WHERE USER_ID=$id";
@@ -663,7 +663,7 @@
                 $description = $conn->real_escape_string($_POST['description']);
                 $color_code = $conn->real_escape_string($_POST['color_code']);
                 
-                $query = "UPDATE WORKOUT_CATEGORIES SET 
+                $query = "UPDATE workout_categories SET 
                          CATEGORY_NAME='$category_name', DESCRIPTION='$description', COLOR_CODE='$color_code'
                          WHERE CATEGORY_ID=$id";
                 
@@ -682,7 +682,7 @@
                 $user_id = (int)$_POST['user_id'];
                 $comment_text = $conn->real_escape_string($_POST['comment_text']);
                 
-                $query = "UPDATE BLOG_COMMENTS SET 
+                $query = "UPDATE blog_comments SET 
                          POST_ID=$post_id, USER_ID=$user_id, COMMENT_TEXT='$comment_text'
                          WHERE COMMENT_ID=$id";
                 
@@ -702,7 +702,7 @@
                 $message_text = $conn->real_escape_string($_POST['message_text']);
                 $is_from_trainer = isset($_POST['is_from_trainer']) ? 1 : 0;
                 
-                $query = "UPDATE MESSAGES SET 
+                $query = "UPDATE messages SET 
                          USER_ID=$user_id, TRAINER_ID=$trainer_id, MESSAGE_TEXT='$message_text',
                          IS_FROM_TRAINER=$is_from_trainer
                          WHERE MESSAGE_ID=$id";
@@ -887,7 +887,7 @@
                                     <select id="category_id" name="category_id" required>
                                         <option value="">Выберите категорию...</option>
                                         <?php
-                                        $result = $conn->query("SELECT * FROM WORKOUT_CATEGORIES ORDER BY CATEGORY_NAME");
+                                        $result = $conn->query("SELECT * FROM workout_categories ORDER BY CATEGORY_NAME");
                                         while ($row = $result->fetch_assoc()):
                                         ?>
                                             <option value="<?= $row['CATEGORY_ID'] ?>">
@@ -902,7 +902,7 @@
                                     <select id="trainer_id" name="trainer_id" required>
                                         <option value="">Выберите тренера...</option>
                                         <?php
-                                        $result = $conn->query("SELECT * FROM TRAINERS ORDER BY SURNAME");
+                                        $result = $conn->query("SELECT * FROM trainers ORDER BY SURNAME");
                                         while ($row = $result->fetch_assoc()):
                                         ?>
                                             <option value="<?= $row['TRAINER_ID'] ?>">
@@ -935,9 +935,9 @@
                     <h3 style="color: #0277BD; margin: 30px 0 15px;">Список тренировок</h3>
                     <?php
                     $result = $conn->query("SELECT w.*, c.CATEGORY_NAME, t.SURNAME, t.NAME as TRAINER_NAME 
-                                           FROM WORKOUTS w 
-                                           LEFT JOIN WORKOUT_CATEGORIES c ON w.CATEGORY_ID = c.CATEGORY_ID
-                                           LEFT JOIN TRAINERS t ON w.TRAINER_ID = t.TRAINER_ID
+                                           FROM workouts w 
+                                           LEFT JOIN workout_categories c ON w.CATEGORY_ID = c.CATEGORY_ID
+                                           LEFT JOIN trainers t ON w.TRAINER_ID = t.TRAINER_ID
                                            ORDER BY w.CREATED_DATE DESC");
                     ?>
                     <table class="data-table">
@@ -1022,7 +1022,7 @@
                                 <label>Автор *</label>
                                 <select name="author_id" required>
                                     <?php
-                                    $result = $conn->query("SELECT * FROM USERS WHERE IS_ADMIN = 1 ORDER BY SURNAME");
+                                    $result = $conn->query("SELECT * FROM users WHERE IS_ADMIN = 1 ORDER BY SURNAME");
                                     while ($row = $result->fetch_assoc()):
                                     ?>
                                         <option value="<?= $row['USER_ID'] ?>">
@@ -1041,9 +1041,9 @@
                     <h3 style="color: #0277BD; margin: 30px 0 15px;">Все посты блога</h3>
                     <?php
                     $result = $conn->query("SELECT p.*, u.SURNAME, u.NAME as AUTHOR_NAME,
-                                           (SELECT COUNT(*) FROM BLOG_COMMENTS WHERE POST_ID = p.POST_ID) as COMMENTS_COUNT
-                                           FROM BLOG_POSTS p 
-                                           LEFT JOIN USERS u ON p.AUTHOR_ID = u.USER_ID
+                                           (SELECT COUNT(*) FROM blog_comments WHERE POST_ID = p.POST_ID) as COMMENTS_COUNT
+                                           FROM blog_posts p 
+                                           LEFT JOIN users u ON p.AUTHOR_ID = u.USER_ID
                                            ORDER BY p.CREATED_AT DESC");
                     ?>
                     <table class="data-table">
@@ -1151,9 +1151,9 @@
                     <h3 style="color: #0277BD; margin: 30px 0 15px;">Список тренеров</h3>
                     <?php
                     $result = $conn->query("SELECT t.*,
-                                           (SELECT COUNT(*) FROM WORKOUTS WHERE TRAINER_ID = t.TRAINER_ID) as WORKOUTS_COUNT,
-                                           (SELECT COUNT(*) FROM USERS WHERE TRAINER_ID = t.TRAINER_ID) as CLIENTS_COUNT
-                                           FROM TRAINERS t 
+                                           (SELECT COUNT(*) FROM workouts WHERE TRAINER_ID = t.TRAINER_ID) as WORKOUTS_COUNT,
+                                           (SELECT COUNT(*) FROM users WHERE TRAINER_ID = t.TRAINER_ID) as CLIENTS_COUNT
+                                           FROM trainers t 
                                            ORDER BY t.TRAINER_ID");
                     ?>
                     <table class="data-table">
@@ -1252,7 +1252,7 @@
                                 <select name="trainer_id">
                                     <option value="">Не привязан</option>
                                     <?php
-                                    $result = $conn->query("SELECT * FROM TRAINERS ORDER BY SURNAME");
+                                    $result = $conn->query("SELECT * FROM trainers ORDER BY SURNAME");
                                     while ($row = $result->fetch_assoc()):
                                     ?>
                                         <option value="<?= $row['TRAINER_ID'] ?>">
@@ -1271,8 +1271,8 @@
                     <h3 style="color: #0277BD; margin: 30px 0 15px;">Список пользователей</h3>
                     <?php
                     $result = $conn->query("SELECT u.*, t.SURNAME as T_SURNAME, t.NAME as T_NAME
-                                           FROM USERS u 
-                                           LEFT JOIN TRAINERS t ON u.TRAINER_ID = t.TRAINER_ID
+                                           FROM users u 
+                                           LEFT JOIN trainers t ON u.TRAINER_ID = t.TRAINER_ID
                                            ORDER BY u.USER_ID");
                     ?>
                     <table class="data-table">
@@ -1349,8 +1349,8 @@
                     <h3 style="color: #0277BD; margin: 30px 0 15px;">Список категорий</h3>
                     <?php
                     $result = $conn->query("SELECT c.*,
-                                           (SELECT COUNT(*) FROM WORKOUTS WHERE CATEGORY_ID = c.CATEGORY_ID) as WORKOUTS_COUNT
-                                           FROM WORKOUT_CATEGORIES c 
+                                           (SELECT COUNT(*) FROM workouts WHERE CATEGORY_ID = c.CATEGORY_ID) as WORKOUTS_COUNT
+                                           FROM workout_categories c 
                                            ORDER BY c.CATEGORY_NAME");
                     ?>
                     <table class="data-table">
@@ -1406,7 +1406,7 @@
                                 <select name="post_id" required>
                                     <option value="">Выберите пост</option>
                                     <?php
-                                    $result = $conn->query("SELECT * FROM BLOG_POSTS ORDER BY CREATED_AT DESC");
+                                    $result = $conn->query("SELECT * FROM blog_posts ORDER BY CREATED_AT DESC");
                                     while ($row = $result->fetch_assoc()):
                                     ?>
                                         <option value="<?= $row['POST_ID'] ?>">
@@ -1421,7 +1421,7 @@
                                 <select name="user_id" required>
                                     <option value="">Выберите пользователя</option>
                                     <?php
-                                    $result = $conn->query("SELECT * FROM USERS ORDER BY SURNAME");
+                                    $result = $conn->query("SELECT * FROM users ORDER BY SURNAME");
                                     while ($row = $result->fetch_assoc()):
                                     ?>
                                         <option value="<?= $row['USER_ID'] ?>">
@@ -1445,9 +1445,9 @@
                     <h3 style="color: #0277BD; margin: 30px 0 15px;">Список комментариев</h3>
                     <?php
                     $result = $conn->query("SELECT c.*, p.TITLE, u.SURNAME, u.NAME
-                                           FROM BLOG_COMMENTS c
-                                           LEFT JOIN BLOG_POSTS p ON c.POST_ID = p.POST_ID
-                                           LEFT JOIN USERS u ON c.USER_ID = u.USER_ID
+                                           FROM blog_comments c
+                                           LEFT JOIN blog_posts p ON c.POST_ID = p.POST_ID
+                                           LEFT JOIN users u ON c.USER_ID = u.USER_ID
                                            ORDER BY c.CREATED_AT DESC");
                     ?>
                     <table class="data-table">
@@ -1501,7 +1501,7 @@
                                 <select name="user_id" required>
                                     <option value="">Выберите пользователя</option>
                                     <?php
-                                    $result = $conn->query("SELECT * FROM USERS WHERE IS_ADMIN = 0 ORDER BY SURNAME");
+                                    $result = $conn->query("SELECT * FROM users WHERE IS_ADMIN = 0 ORDER BY SURNAME");
                                     while ($row = $result->fetch_assoc()):
                                     ?>
                                         <option value="<?= $row['USER_ID'] ?>">
@@ -1516,7 +1516,7 @@
                                 <select name="trainer_id" required>
                                     <option value="">Выберите тренера</option>
                                     <?php
-                                    $result = $conn->query("SELECT * FROM TRAINERS ORDER BY SURNAME");
+                                    $result = $conn->query("SELECT * FROM trainers ORDER BY SURNAME");
                                     while ($row = $result->fetch_assoc()):
                                     ?>
                                         <option value="<?= $row['TRAINER_ID'] ?>">
@@ -1548,9 +1548,9 @@
                     <?php
                     $result = $conn->query("SELECT m.*, u.SURNAME as U_SURNAME, u.NAME as U_NAME,
                                            t.SURNAME as T_SURNAME, t.NAME as T_NAME
-                                           FROM MESSAGES m
-                                           LEFT JOIN USERS u ON m.USER_ID = u.USER_ID
-                                           LEFT JOIN TRAINERS t ON m.TRAINER_ID = t.TRAINER_ID
+                                           FROM messages m
+                                           LEFT JOIN users u ON m.USER_ID = u.USER_ID
+                                           LEFT JOIN trainers t ON m.TRAINER_ID = t.TRAINER_ID
                                            ORDER BY m.SENT_AT DESC");
                     ?>
                     <table class="data-table">

@@ -55,9 +55,9 @@
     }
     
     $query = "SELECT p.*, u.SURNAME, u.NAME as AUTHOR_NAME,
-              (SELECT COUNT(*) FROM BLOG_COMMENTS WHERE POST_ID = p.POST_ID) as COMMENTS_COUNT
-              FROM BLOG_POSTS p 
-              LEFT JOIN USERS u ON p.AUTHOR_ID = u.USER_ID
+              (SELECT COUNT(*) FROM blog_comments WHERE POST_ID = p.POST_ID) as COMMENTS_COUNT
+              FROM blog_posts p 
+              LEFT JOIN users u ON p.AUTHOR_ID = u.USER_ID
               $where
               ORDER BY p.CREATED_AT $order";
     $result = executeQuery($conn, $query);

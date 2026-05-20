@@ -5,7 +5,7 @@
  */
 
 // Параметры подключения к БД
-define('DB_HOST', '127.0.0.1:3370');
+define('DB_HOST', 'localhost');
 define('DB_NAME', 'new_base');
 define('DB_USER', 'root');
 define('DB_PASS', '');

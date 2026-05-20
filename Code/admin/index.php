@@ -37,7 +37,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $system_prompt = $conn->real_escape_string($_POST['system_prompt'] ?? '');
                 $ai_enabled = isset($_POST['ai_enabled']) ? 1 : 0;
                 
-                $query = "INSERT INTO TRAINERS (SURNAME, NAME, PATRONYMIC, SPECIALIZATION, EXPERIENCE, PHONE, EMAIL, DESCRIPTION, SYSTEM_PROMPT, AI_ENABLED) 
+                $query = "INSERT INTO trainers (SURNAME, NAME, PATRONYMIC, SPECIALIZATION, EXPERIENCE, PHONE, EMAIL, DESCRIPTION, SYSTEM_PROMPT, AI_ENABLED) 
                          VALUES ('$surname', '$name', '$patronymic', '$specialization', $experience, '$phone', '$email', '$description', '$system_prompt', $ai_enabled)";
                 if ($conn->query($query)) {
                     $message = " Тренер успешно добавлен!";
@@ -56,7 +56,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $system_prompt = $conn->real_escape_string($_POST['system_prompt'] ?? '');
                 $ai_enabled = isset($_POST['ai_enabled']) ? 1 : 0;
                 
-                $query = "UPDATE TRAINERS SET SURNAME='$surname', NAME='$name', PATRONYMIC='$patronymic', 
+                $query = "UPDATE trainers SET SURNAME='$surname', NAME='$name', PATRONYMIC='$patronymic', 
                          SPECIALIZATION='$specialization', EXPERIENCE=$experience, PHONE='$phone', EMAIL='$email', 
                          DESCRIPTION='$description', SYSTEM_PROMPT='$system_prompt', AI_ENABLED=$ai_enabled WHERE TRAINER_ID=$id";
                 if ($conn->query($query)) {
@@ -67,7 +67,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $id = (int)$_POST['id'];
                 
                 // Удаляем фото тренера если есть
-                $result = $conn->query("SELECT PHOTO_URL FROM TRAINERS WHERE TRAINER_ID=$id");
+                $result = $conn->query("SELECT PHOTO_URL FROM trainers WHERE TRAINER_ID=$id");
                 if ($result && $row = $result->fetch_assoc()) {
                     $photo_url = $row['PHOTO_URL'];
                     if ($photo_url && $photo_url !== 'default.png') {
@@ -78,7 +78,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     }
                 }
                 
-                $query = "DELETE FROM TRAINERS WHERE TRAINER_ID=$id";
+                $query = "DELETE FROM trainers WHERE TRAINER_ID=$id";
                 if ($conn->query($query)) {
                     $message = " Тренер успешно удален!";
                     $message_type = 'success';
@@ -87,7 +87,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $id = (int)$_POST['id'];
                 
                 // Получаем текущее фото
-                $result = $conn->query("SELECT PHOTO_URL FROM TRAINERS WHERE TRAINER_ID=$id");
+                $result = $conn->query("SELECT PHOTO_URL FROM trainers WHERE TRAINER_ID=$id");
                 if ($result && $row = $result->fetch_assoc()) {
                     $photo_url = $row['PHOTO_URL'];
                     if ($photo_url && $photo_url !== 'default.png') {
@@ -99,7 +99,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
                 
                 // Обновляем в БД
-                $query = "UPDATE TRAINERS SET PHOTO_URL=NULL WHERE TRAINER_ID=$id";
+                $query = "UPDATE trainers SET PHOTO_URL=NULL WHERE TRAINER_ID=$id";
                 if ($conn->query($query)) {
                     $message = " Фото тренера успешно удалено!";
                     $message_type = 'success';
@@ -132,7 +132,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     }
                     
                     // Удаляем старое фото
-                    $result = $conn->query("SELECT PHOTO_URL FROM TRAINERS WHERE TRAINER_ID=$id");
+                    $result = $conn->query("SELECT PHOTO_URL FROM trainers WHERE TRAINER_ID=$id");
                     if ($result && $row = $result->fetch_assoc()) {
                         $old_photo = $row['PHOTO_URL'];
                         if ($old_photo && $old_photo !== 'default.png') {
@@ -146,7 +146,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     // Загружаем новое фото
                     if (move_uploaded_file($_FILES['photo']['tmp_name'], $upload_path)) {
                         // Обновляем в БД
-                        $query = "UPDATE TRAINERS SET PHOTO_URL='$filename' WHERE TRAINER_ID=$id";
+                        $query = "UPDATE trainers SET PHOTO_URL='$filename' WHERE TRAINER_ID=$id";
                         if ($conn->query($query)) {
                             $message = " Фото тренера успешно загружено!";
                             $message_type = 'success';
@@ -167,7 +167,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $description = $conn->real_escape_string($_POST['description'] ?? '');
                 $color_code = $conn->real_escape_string($_POST['color_code']);
                 
-                $query = "INSERT INTO WORKOUT_CATEGORIES (CATEGORY_NAME, DESCRIPTION, COLOR_CODE) 
+                $query = "INSERT INTO workout_categories (CATEGORY_NAME, DESCRIPTION, COLOR_CODE) 
                          VALUES ('$category_name', '$description', '$color_code')";
                 if ($conn->query($query)) {
                     $message = " Категория тренировок успешно добавлена!";
@@ -179,7 +179,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $description = $conn->real_escape_string($_POST['description'] ?? '');
                 $color_code = $conn->real_escape_string($_POST['color_code']);
                 
-                $query = "UPDATE WORKOUT_CATEGORIES SET CATEGORY_NAME='$category_name', DESCRIPTION='$description', 
+                $query = "UPDATE workout_categories SET CATEGORY_NAME='$category_name', DESCRIPTION='$description', 
                          COLOR_CODE='$color_code' WHERE CATEGORY_ID=$id";
                 if ($conn->query($query)) {
                     $message = " Категория тренировок успешно обновлена!";
@@ -187,7 +187,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
             } elseif ($action === 'delete') {
                 $id = (int)$_POST['id'];
-                $query = "DELETE FROM WORKOUT_CATEGORIES WHERE CATEGORY_ID=$id";
+                $query = "DELETE FROM workout_categories WHERE CATEGORY_ID=$id";
                 if ($conn->query($query)) {
                     $message = " Категория тренировок успешно удалена!";
                     $message_type = 'success';
@@ -209,7 +209,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $trainer_id = (int)$_POST['trainer_id'];
                 $color_tag = $conn->real_escape_string($_POST['color_tag']);
                 
-                $query = "INSERT INTO WORKOUTS (WORKOUT_NAME, DURATION, WORKOUT_TYPE, DIFFICULTY_LEVEL, TARGET_MUSCLES, 
+                $query = "INSERT INTO workouts (WORKOUT_NAME, DURATION, WORKOUT_TYPE, DIFFICULTY_LEVEL, TARGET_MUSCLES, 
                          INTENSITY, DESCRIPTION, CATEGORY_ID, TRAINER_ID, COLOR_TAG) 
                          VALUES ('$workout_name', $duration, '$workout_type', '$difficulty_level', '$target_muscles', 
                          $intensity, '$description', $category_id, $trainer_id, '$color_tag')";
@@ -230,7 +230,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $trainer_id = (int)$_POST['trainer_id'];
                 $color_tag = $conn->real_escape_string($_POST['color_tag']);
                 
-                $query = "UPDATE WORKOUTS SET WORKOUT_NAME='$workout_name', DURATION=$duration, WORKOUT_TYPE='$workout_type', 
+                $query = "UPDATE workouts SET WORKOUT_NAME='$workout_name', DURATION=$duration, WORKOUT_TYPE='$workout_type', 
                          DIFFICULTY_LEVEL='$difficulty_level', TARGET_MUSCLES='$target_muscles', INTENSITY=$intensity, 
                          DESCRIPTION='$description', CATEGORY_ID=$category_id, TRAINER_ID=$trainer_id, COLOR_TAG='$color_tag' 
                          WHERE WORKOUT_ID=$id";
@@ -240,7 +240,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
             } elseif ($action === 'delete') {
                 $id = (int)$_POST['id'];
-                $query = "DELETE FROM WORKOUTS WHERE WORKOUT_ID=$id";
+                $query = "DELETE FROM workouts WHERE WORKOUT_ID=$id";
                 if ($conn->query($query)) {
                     $message = " Тренировка успешно удалена!";
                     $message_type = 'success';
@@ -257,7 +257,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $category = $conn->real_escape_string($_POST['category'] ?? '');
                 $preview_text = $conn->real_escape_string($_POST['preview_text'] ?? '');
                 
-                $query = "INSERT INTO BLOG_POSTS (TITLE, CONTENT, AUTHOR_ID, CATEGORY, PREVIEW_TEXT) 
+                $query = "INSERT INTO blog_posts (TITLE, CONTENT, AUTHOR_ID, CATEGORY, PREVIEW_TEXT) 
                          VALUES ('$title', '$content', $author_id, '$category', '$preview_text')";
                 if ($conn->query($query)) {
                     $message = " Пост в блоге успешно добавлен!";
@@ -271,7 +271,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $category = $conn->real_escape_string($_POST['category'] ?? '');
                 $preview_text = $conn->real_escape_string($_POST['preview_text'] ?? '');
                 
-                $query = "UPDATE BLOG_POSTS SET TITLE='$title', CONTENT='$content', AUTHOR_ID=$author_id, 
+                $query = "UPDATE blog_posts SET TITLE='$title', CONTENT='$content', AUTHOR_ID=$author_id, 
                          CATEGORY='$category', PREVIEW_TEXT='$preview_text' WHERE POST_ID=$id";
                 if ($conn->query($query)) {
                     $message = " Пост в блоге успешно обновлен!";
@@ -279,7 +279,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
             } elseif ($action === 'delete') {
                 $id = (int)$_POST['id'];
-                $query = "DELETE FROM BLOG_POSTS WHERE POST_ID=$id";
+                $query = "DELETE FROM blog_posts WHERE POST_ID=$id";
                 if ($conn->query($query)) {
                     $message = " Пост в блоге успешно удален!";
                     $message_type = 'success';
@@ -294,7 +294,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $user_id = (int)$_POST['user_id'];
                 $comment_text = $conn->real_escape_string($_POST['comment_text']);
                 
-                $query = "INSERT INTO BLOG_COMMENTS (POST_ID, USER_ID, COMMENT_TEXT) 
+                $query = "INSERT INTO blog_comments (POST_ID, USER_ID, COMMENT_TEXT) 
                          VALUES ($post_id, $user_id, '$comment_text')";
                 if ($conn->query($query)) {
                     $message = " Комментарий успешно добавлен!";
@@ -306,7 +306,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $user_id = (int)$_POST['user_id'];
                 $comment_text = $conn->real_escape_string($_POST['comment_text']);
                 
-                $query = "UPDATE BLOG_COMMENTS SET POST_ID=$post_id, USER_ID=$user_id, COMMENT_TEXT='$comment_text' 
+                $query = "UPDATE blog_comments SET POST_ID=$post_id, USER_ID=$user_id, COMMENT_TEXT='$comment_text' 
                          WHERE COMMENT_ID=$id";
                 if ($conn->query($query)) {
                     $message = " Комментарий успешно обновлен!";
@@ -314,7 +314,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
             } elseif ($action === 'delete') {
                 $id = (int)$_POST['id'];
-                $query = "DELETE FROM BLOG_COMMENTS WHERE COMMENT_ID=$id";
+                $query = "DELETE FROM blog_comments WHERE COMMENT_ID=$id";
                 if ($conn->query($query)) {
                     $message = " Комментарий успешно удален!";
                     $message_type = 'success';
@@ -330,7 +330,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $message_text = $conn->real_escape_string($_POST['message_text']);
                 $is_from_trainer = isset($_POST['is_from_trainer']) ? 1 : 0;
                 
-                $query = "INSERT INTO MESSAGES (USER_ID, TRAINER_ID, MESSAGE_TEXT, IS_FROM_TRAINER) 
+                $query = "INSERT INTO messages (USER_ID, TRAINER_ID, MESSAGE_TEXT, IS_FROM_TRAINER) 
                          VALUES ($user_id, $trainer_id, '$message_text', $is_from_trainer)";
                 if ($conn->query($query)) {
                     $message = " Сообщение успешно добавлено!";
@@ -344,7 +344,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $is_from_trainer = isset($_POST['is_from_trainer']) ? 1 : 0;
                 $is_read = isset($_POST['is_read']) ? 1 : 0;
                 
-                $query = "UPDATE MESSAGES SET USER_ID=$user_id, TRAINER_ID=$trainer_id, MESSAGE_TEXT='$message_text', 
+                $query = "UPDATE messages SET USER_ID=$user_id, TRAINER_ID=$trainer_id, MESSAGE_TEXT='$message_text', 
                          IS_FROM_TRAINER=$is_from_trainer, IS_READ=$is_read WHERE MESSAGE_ID=$id";
                 if ($conn->query($query)) {
                     $message = " Сообщение успешно обновлено!";
@@ -352,7 +352,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
             } elseif ($action === 'delete') {
                 $id = (int)$_POST['id'];
-                $query = "DELETE FROM MESSAGES WHERE MESSAGE_ID=$id";
+                $query = "DELETE FROM messages WHERE MESSAGE_ID=$id";
                 if ($conn->query($query)) {
                     $message = " Сообщение успешно удалено!";
                     $message_type = 'success';
@@ -373,7 +373,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $is_admin = isset($_POST['is_admin']) ? 1 : 0;
                 $trainer_id = !empty($_POST['trainer_id']) ? (int)$_POST['trainer_id'] : 'NULL';
                 
-                $query = "INSERT INTO USERS (SURNAME, NAME, PATRONYMIC, EMAIL, PASSWORD_HASH, PHONE, IS_ADMIN, TRAINER_ID) 
+                $query = "INSERT INTO users (SURNAME, NAME, PATRONYMIC, EMAIL, PASSWORD_HASH, PHONE, IS_ADMIN, TRAINER_ID) 
                          VALUES ('$surname', '$name', '$patronymic', '$email', '$password_hash', '$phone', $is_admin, $trainer_id)";
                 if ($conn->query($query)) {
                     $message = " Пользователь успешно добавлен!";
@@ -389,13 +389,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $is_admin = isset($_POST['is_admin']) ? 1 : 0;
                 $trainer_id = !empty($_POST['trainer_id']) ? (int)$_POST['trainer_id'] : 'NULL';
                 
-                $query = "UPDATE USERS SET SURNAME='$surname', NAME='$name', PATRONYMIC='$patronymic', 
+                $query = "UPDATE users SET SURNAME='$surname', NAME='$name', PATRONYMIC='$patronymic', 
                          EMAIL='$email', PHONE='$phone', IS_ADMIN=$is_admin, TRAINER_ID=$trainer_id WHERE USER_ID=$id";
                 
                 // Обновляем пароль только если он указан
                 if (!empty($_POST['password'])) {
                     $password_hash = password_hash($_POST['password'], PASSWORD_DEFAULT);
-                    $query = "UPDATE USERS SET SURNAME='$surname', NAME='$name', PATRONYMIC='$patronymic', 
+                    $query = "UPDATE users SET SURNAME='$surname', NAME='$name', PATRONYMIC='$patronymic', 
                              EMAIL='$email', PASSWORD_HASH='$password_hash', PHONE='$phone', IS_ADMIN=$is_admin, TRAINER_ID=$trainer_id WHERE USER_ID=$id";
                 }
                 
@@ -405,7 +405,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
             } elseif ($action === 'delete') {
                 $id = (int)$_POST['id'];
-                $query = "DELETE FROM USERS WHERE USER_ID=$id";
+                $query = "DELETE FROM users WHERE USER_ID=$id";
                 if ($conn->query($query)) {
                     $message = " Пользователь успешно удален!";
                     $message_type = 'success';
@@ -413,7 +413,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             } elseif ($action === 'delete_avatar') {
                 $id = (int)$_POST['id'];
                 // Получаем текущую аватарку
-                $result = $conn->query("SELECT AVATAR_FILENAME FROM USERS WHERE USER_ID=$id");
+                $result = $conn->query("SELECT AVATAR_FILENAME FROM users WHERE USER_ID=$id");
                 if ($result && $row = $result->fetch_assoc()) {
                     $avatar_filename = $row['AVATAR_FILENAME'];
                     if ($avatar_filename && $avatar_filename !== 'default.png') {
@@ -424,7 +424,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     }
                 }
                 // Обновляем в БД
-                $query = "UPDATE USERS SET AVATAR_FILENAME=NULL WHERE USER_ID=$id";
+                $query = "UPDATE users SET AVATAR_FILENAME=NULL WHERE USER_ID=$id";
                 if ($conn->query($query)) {
                     $message = " Аватар успешно удален!";
                     $message_type = 'success';
@@ -446,7 +446,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     }
                     
                     // Удаляем старую аватарку
-                    $result = $conn->query("SELECT AVATAR_FILENAME FROM USERS WHERE USER_ID=$id");
+                    $result = $conn->query("SELECT AVATAR_FILENAME FROM users WHERE USER_ID=$id");
                     if ($result && $row = $result->fetch_assoc()) {
                         $old_avatar = $row['AVATAR_FILENAME'];
                         if ($old_avatar && $old_avatar !== 'default.png') {
@@ -463,7 +463,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $upload_path = __DIR__ . '/../uploads/avatars/' . $new_filename;
                     
                     if (move_uploaded_file($_FILES['avatar']['tmp_name'], $upload_path)) {
-                        $query = "UPDATE USERS SET AVATAR_FILENAME='$new_filename' WHERE USER_ID=$id";
+                        $query = "UPDATE users SET AVATAR_FILENAME='$new_filename' WHERE USER_ID=$id";
                         if ($conn->query($query)) {
                             $message = " Аватар успешно загружен!";
                             $message_type = 'success';
@@ -483,7 +483,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $user_id = (int)$_POST['user_id'];
                 $message_text = $conn->real_escape_string($_POST['message_text']);
                 
-                $query = "INSERT INTO CHAT_MESSAGES (USER_ID, MESSAGE_TEXT) 
+                $query = "INSERT INTO chat_messages (USER_ID, MESSAGE_TEXT) 
                          VALUES ($user_id, '$message_text')";
                 if ($conn->query($query)) {
                     $message = " Сообщение в чате успешно добавлено!";
@@ -494,7 +494,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $user_id = (int)$_POST['user_id'];
                 $message_text = $conn->real_escape_string($_POST['message_text']);
                 
-                $query = "UPDATE CHAT_MESSAGES SET USER_ID=$user_id, MESSAGE_TEXT='$message_text' 
+                $query = "UPDATE chat_messages SET USER_ID=$user_id, MESSAGE_TEXT='$message_text' 
                          WHERE MESSAGE_ID=$id";
                 if ($conn->query($query)) {
                     $message = " Сообщение в чате успешно обновлено!";
@@ -502,7 +502,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
             } elseif ($action === 'delete') {
                 $id = (int)$_POST['id'];
-                $query = "DELETE FROM CHAT_MESSAGES WHERE MESSAGE_ID=$id";
+                $query = "DELETE FROM chat_messages WHERE MESSAGE_ID=$id";
                 if ($conn->query($query)) {
                     $message = " Сообщение в чате успешно удалено!";
                     $message_type = 'success';
@@ -522,17 +522,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $conn = getDBConnection();
 
 // Получаем списки для селектов - ТОЛЬКО ФИТНЕС ТАБЛИЦЫ + CHAT
-$trainers = executeQuery($conn, "SELECT * FROM TRAINERS ORDER BY SURNAME")->fetch_all(MYSQLI_ASSOC);
-$categories = executeQuery($conn, "SELECT * FROM WORKOUT_CATEGORIES ORDER BY CATEGORY_NAME")->fetch_all(MYSQLI_ASSOC);
-$workouts = executeQuery($conn, "SELECT * FROM WORKOUTS ORDER BY WORKOUT_NAME")->fetch_all(MYSQLI_ASSOC);
-$blog_posts = executeQuery($conn, "SELECT * FROM BLOG_POSTS ORDER BY CREATED_AT DESC")->fetch_all(MYSQLI_ASSOC);
-$blog_comments = executeQuery($conn, "SELECT * FROM BLOG_COMMENTS ORDER BY CREATED_AT DESC")->fetch_all(MYSQLI_ASSOC);
-$messages_list = executeQuery($conn, "SELECT * FROM MESSAGES ORDER BY SENT_AT DESC")->fetch_all(MYSQLI_ASSOC);
+$trainers = executeQuery($conn, "SELECT * FROM trainers ORDER BY SURNAME")->fetch_all(MYSQLI_ASSOC);
+$categories = executeQuery($conn, "SELECT * FROM workout_categories ORDER BY CATEGORY_NAME")->fetch_all(MYSQLI_ASSOC);
+$workouts = executeQuery($conn, "SELECT * FROM workouts ORDER BY WORKOUT_NAME")->fetch_all(MYSQLI_ASSOC);
+$blog_posts = executeQuery($conn, "SELECT * FROM blog_posts ORDER BY CREATED_AT DESC")->fetch_all(MYSQLI_ASSOC);
+$blog_comments = executeQuery($conn, "SELECT * FROM blog_comments ORDER BY CREATED_AT DESC")->fetch_all(MYSQLI_ASSOC);
+$messages_list = executeQuery($conn, "SELECT * FROM messages ORDER BY SENT_AT DESC")->fetch_all(MYSQLI_ASSOC);
 $users = executeQuery($conn, "SELECT u.*, CONCAT(t.SURNAME, ' ', t.NAME) as TRAINER_NAME 
-                                FROM USERS u 
-                                LEFT JOIN TRAINERS t ON u.TRAINER_ID = t.TRAINER_ID 
+                                FROM users u 
+                                LEFT JOIN trainers t ON u.TRAINER_ID = t.TRAINER_ID 
                                 ORDER BY u.SURNAME")->fetch_all(MYSQLI_ASSOC);
-$chat_messages = executeQuery($conn, "SELECT * FROM CHAT_MESSAGES ORDER BY SENT_AT DESC")->fetch_all(MYSQLI_ASSOC);
+$chat_messages = executeQuery($conn, "SELECT * FROM chat_messages ORDER BY SENT_AT DESC")->fetch_all(MYSQLI_ASSOC);
 
 closeDBConnection($conn);
 

@@ -417,9 +417,9 @@ $conn = getDBConnection();
         <?php
         $conn = getDBConnection();
         $comments_result = $conn->query("SELECT bc.*, bp.TITLE as POST_TITLE, u.SURNAME, u.NAME 
-                                         FROM BLOG_COMMENTS bc 
-                                         LEFT JOIN BLOG_POSTS bp ON bc.POST_ID = bp.POST_ID
-                                         LEFT JOIN USERS u ON bc.USER_ID = u.USER_ID 
+                                         FROM blog_comments bc 
+                                         LEFT JOIN blog_posts bp ON bc.POST_ID = bp.POST_ID
+                                         LEFT JOIN users u ON bc.USER_ID = u.USER_ID 
                                          ORDER BY bc.CREATED_AT DESC");
         ?>
         <table class="data-table">
@@ -629,8 +629,8 @@ $conn = getDBConnection();
         <?php
         $conn = getDBConnection();
         $chat_result = $conn->query("SELECT cm.*, u.SURNAME, u.NAME, u.AVATAR_FILENAME 
-                                      FROM CHAT_MESSAGES cm 
-                                      LEFT JOIN USERS u ON cm.USER_ID = u.USER_ID 
+                                      FROM chat_messages cm 
+                                      LEFT JOIN users u ON cm.USER_ID = u.USER_ID 
                                       ORDER BY cm.SENT_AT DESC");
         ?>
         <table class="data-table">

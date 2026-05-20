@@ -115,12 +115,12 @@
     $conn = getDBConnection();
     
     // Увеличиваем счетчик просмотров
-    $conn->query("UPDATE BLOG_POSTS SET VIEWS_COUNT = VIEWS_COUNT + 1 WHERE POST_ID = $post_id");
+    $conn->query("UPDATE blog_posts SET VIEWS_COUNT = VIEWS_COUNT + 1 WHERE POST_ID = $post_id");
     
     // Получаем данные поста
     $query = "SELECT p.*, u.SURNAME, u.NAME as AUTHOR_NAME
-              FROM BLOG_POSTS p 
-              LEFT JOIN USERS u ON p.AUTHOR_ID = u.USER_ID
+              FROM blog_posts p 
+              LEFT JOIN users u ON p.AUTHOR_ID = u.USER_ID
               WHERE p.POST_ID = $post_id";
     $result = executeQuery($conn, $query);
     $post = $result->fetch_assoc();
@@ -132,8 +132,8 @@
     
     // Получаем комментарии
     $comments_query = "SELECT c.*, u.SURNAME, u.NAME
-                       FROM BLOG_COMMENTS c
-                       LEFT JOIN USERS u ON c.USER_ID = u.USER_ID
+                       FROM blog_comments c
+                       LEFT JOIN users u ON c.USER_ID = u.USER_ID
                        WHERE c.POST_ID = $post_id
                        ORDER BY c.CREATED_AT DESC";
     $comments_result = executeQuery($conn, $comments_query);

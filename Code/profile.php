@@ -17,8 +17,8 @@ $message_type = '';
 $conn = getDBConnection();
 $user_id = $user['id'];
 $query = "SELECT u.*, t.SURNAME as T_SURNAME, t.NAME as T_NAME, t.PHONE as T_PHONE, t.EMAIL as T_EMAIL
-          FROM USERS u
-          LEFT JOIN TRAINERS t ON u.TRAINER_ID = t.TRAINER_ID
+          FROM users u
+          LEFT JOIN trainers t ON u.TRAINER_ID = t.TRAINER_ID
           WHERE u.USER_ID = $user_id";
 $result = executeQuery($conn, $query);
 $user_full = $result->fetch_assoc();
@@ -32,7 +32,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
         $phone = $conn->real_escape_string($_POST['phone']);
         $email = $conn->real_escape_string($_POST['email']);
         
-        $update_query = "UPDATE USERS SET 
+        $update_query = "UPDATE users SET 
                         SURNAME = '$surname',
                         NAME = '$name',
                         PATRONYMIC = '$patronymic',
@@ -89,7 +89,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                 
                 // Загружаем новый файл
                 if (move_uploaded_file($file['tmp_name'], $upload_path)) {
-                    $update_query = "UPDATE USERS SET AVATAR_FILENAME = '$new_filename' WHERE USER_ID = $user_id";
+                    $update_query = "UPDATE users SET AVATAR_FILENAME = '$new_filename' WHERE USER_ID = $user_id";
                     if ($conn->query($update_query)) {
                         $_SESSION['user_avatar'] = $new_filename;
                         $message = "✅ Аватарка успешно обновлена!";
@@ -123,7 +123,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
             }
         }
         
-        $update_query = "UPDATE USERS SET AVATAR_FILENAME = NULL WHERE USER_ID = $user_id";
+        $update_query = "UPDATE users SET AVATAR_FILENAME = NULL WHERE USER_ID = $user_id";
         if ($conn->query($update_query)) {
             $_SESSION['user_avatar'] = 'default.png';
             $message = "✅ Аватарка удалена!";

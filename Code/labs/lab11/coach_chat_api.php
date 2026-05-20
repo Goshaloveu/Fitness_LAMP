@@ -36,8 +36,8 @@ switch ($action) {
     case 'get_trainer':
         // Получить информацию о тренере пользователя
         $query = "SELECT t.*, u.TRAINER_ID 
-                  FROM USERS u 
-                  LEFT JOIN TRAINERS t ON u.TRAINER_ID = t.TRAINER_ID 
+                  FROM users u 
+                  LEFT JOIN trainers t ON u.TRAINER_ID = t.TRAINER_ID 
                   WHERE u.USER_ID = $userId";
         $result = executeQuery($conn, $query);
         $data = $result->fetch_assoc();
@@ -77,7 +77,7 @@ switch ($action) {
         }
         
         // Проверяем, что тренер назначен пользователю
-        $checkQuery = "SELECT TRAINER_ID FROM USERS WHERE USER_ID = $userId";
+        $checkQuery = "SELECT TRAINER_ID FROM users WHERE USER_ID = $userId";
         $checkResult = executeQuery($conn, $checkQuery);
         $userData = $checkResult->fetch_assoc();
         
@@ -93,9 +93,9 @@ switch ($action) {
                          t.NAME as TRAINER_NAME,
                          t.SURNAME as TRAINER_SURNAME,
                          t.PHOTO_URL as TRAINER_PHOTO
-                  FROM MESSAGES m
-                  LEFT JOIN USERS u ON m.USER_ID = u.USER_ID
-                  LEFT JOIN TRAINERS t ON m.TRAINER_ID = t.TRAINER_ID
+                  FROM messages m
+                  LEFT JOIN users u ON m.USER_ID = u.USER_ID
+                  LEFT JOIN trainers t ON m.TRAINER_ID = t.TRAINER_ID
                   WHERE m.USER_ID = $userId AND m.TRAINER_ID = $trainerId
                   ORDER BY m.SENT_AT ASC";
         
@@ -131,7 +131,7 @@ switch ($action) {
         }
         
         // Проверяем, что тренер назначен пользователю
-        $checkQuery = "SELECT TRAINER_ID FROM USERS WHERE USER_ID = $userId";
+        $checkQuery = "SELECT TRAINER_ID FROM users WHERE USER_ID = $userId";
         $checkResult = executeQuery($conn, $checkQuery);
         $userData = $checkResult->fetch_assoc();
         
@@ -144,7 +144,7 @@ switch ($action) {
         $messageText = $conn->real_escape_string($messageText);
         
         // Сохраняем сообщение пользователя
-        $query = "INSERT INTO MESSAGES (USER_ID, TRAINER_ID, MESSAGE_TEXT, IS_FROM_TRAINER, IS_READ, SENT_AT) 
+        $query = "INSERT INTO messages (USER_ID, TRAINER_ID, MESSAGE_TEXT, IS_FROM_TRAINER, IS_READ, SENT_AT) 
                   VALUES ($userId, $trainerId, '$messageText', 0, 1, NOW())";
         
         if (!$conn->query($query)) {
@@ -155,7 +155,7 @@ switch ($action) {
         $userMessageId = $conn->insert_id;
         
         // Получаем данные тренера для AI
-        $trainerQuery = "SELECT * FROM TRAINERS WHERE TRAINER_ID = $trainerId";
+        $trainerQuery = "SELECT * FROM trainers WHERE TRAINER_ID = $trainerId";
         $trainerResult = executeQuery($conn, $trainerQuery);
         $trainerData = $trainerResult->fetch_assoc();
         
@@ -164,7 +164,7 @@ switch ($action) {
             try {
                 // Получаем историю переписки (последние 20 сообщений для контекста)
                 $historyQuery = "SELECT MESSAGE_TEXT, IS_FROM_TRAINER 
-                                FROM MESSAGES 
+                                FROM messages 
                                 WHERE USER_ID = $userId AND TRAINER_ID = $trainerId 
                                 ORDER BY SENT_AT DESC 
                                 LIMIT 20";
@@ -183,7 +183,7 @@ switch ($action) {
                     $aiMessage = $conn->real_escape_string($aiResponse['message']);
                     
                     // Сохраняем ответ тренера
-                    $aiQuery = "INSERT INTO MESSAGES (USER_ID, TRAINER_ID, MESSAGE_TEXT, IS_FROM_TRAINER, IS_READ, SENT_AT) 
+                    $aiQuery = "INSERT INTO messages (USER_ID, TRAINER_ID, MESSAGE_TEXT, IS_FROM_TRAINER, IS_READ, SENT_AT) 
                                VALUES ($userId, $trainerId, '$aiMessage', 1, 0, NOW())";
                     
                     if ($conn->query($aiQuery)) {
@@ -207,7 +207,7 @@ switch ($action) {
                     $fallbackMessage = "Извините, я временно недоступен. Ваше сообщение получено, я отвечу как можно скорее!";
                     $fallbackMessage = $conn->real_escape_string($fallbackMessage);
                     
-                    $fallbackQuery = "INSERT INTO MESSAGES (USER_ID, TRAINER_ID, MESSAGE_TEXT, IS_FROM_TRAINER, IS_READ, SENT_AT) 
+                    $fallbackQuery = "INSERT INTO messages (USER_ID, TRAINER_ID, MESSAGE_TEXT, IS_FROM_TRAINER, IS_READ, SENT_AT) 
                                      VALUES ($userId, $trainerId, '$fallbackMessage', 1, 0, NOW())";
                     $conn->query($fallbackQuery);
                     
@@ -224,7 +224,7 @@ switch ($action) {
                 $errorMessage = "Извините, возникла техническая проблема. Ваше сообщение сохранено, я отвечу позже.";
                 $errorMessage = $conn->real_escape_string($errorMessage);
                 
-                $errorQuery = "INSERT INTO MESSAGES (USER_ID, TRAINER_ID, MESSAGE_TEXT, IS_FROM_TRAINER, IS_READ, SENT_AT) 
+                $errorQuery = "INSERT INTO messages (USER_ID, TRAINER_ID, MESSAGE_TEXT, IS_FROM_TRAINER, IS_READ, SENT_AT) 
                               VALUES ($userId, $trainerId, '$errorMessage', 1, 0, NOW())";
                 $conn->query($errorQuery);
                 
@@ -254,7 +254,7 @@ switch ($action) {
             break;
         }
         
-        $query = "UPDATE MESSAGES 
+        $query = "UPDATE messages 
                   SET IS_READ = 1 
                   WHERE USER_ID = $userId 
                   AND TRAINER_ID = $trainerId 

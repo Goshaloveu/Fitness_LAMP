@@ -310,8 +310,8 @@
                                 s.KURS,
                                 s.CITY,
                                 u.UNIV_NAME
-                            FROM STUDENT s
-                            LEFT JOIN UNIVERSITY u ON s.UNIV_ID = u.UNIV_ID
+                            FROM student s
+                            LEFT JOIN university u ON s.UNIV_ID = u.UNIV_ID
                             WHERE MONTH(s.BIRTHDAY) = $month
                             ORDER BY s.BIRTHDAY";
                     
@@ -379,11 +379,11 @@
                                 s.KURS,
                                 u.UNIV_NAME,
                                 u.CITY
-                            FROM STUDENT s
-                            INNER JOIN UNIVERSITY u ON s.UNIV_ID = u.UNIV_ID
+                            FROM student s
+                            INNER JOIN university u ON s.UNIV_ID = u.UNIV_ID
                             INNER JOIN (
                                 SELECT UNIV_ID, MAX(STIPEND) as MAX_STIPEND
-                                FROM STUDENT
+                                FROM student
                                 GROUP BY UNIV_ID
                             ) max_stip ON s.UNIV_ID = max_stip.UNIV_ID 
                                 AND s.STIPEND = max_stip.MAX_STIPEND

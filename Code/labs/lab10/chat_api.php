@@ -26,8 +26,8 @@ if ($action === 'get_messages') {
     $search = isset($_GET['search']) ? $conn->real_escape_string($_GET['search']) : '';
     
     $query = "SELECT cm.*, u.SURNAME, u.NAME, u.AVATAR_FILENAME
-              FROM CHAT_MESSAGES cm
-              JOIN USERS u ON cm.USER_ID = u.USER_ID";
+              FROM chat_messages cm
+              JOIN users u ON cm.USER_ID = u.USER_ID";
     
     // Добавляем условие поиска
     if ($search !== '') {
@@ -90,7 +90,7 @@ if ($action === 'send_message' && $_SERVER['REQUEST_METHOD'] === 'POST') {
     $user_id = $current_user['id'];
     $message_escaped = $conn->real_escape_string($message);
     
-    $query = "INSERT INTO CHAT_MESSAGES (USER_ID, MESSAGE_TEXT) VALUES ($user_id, '$message_escaped')";
+    $query = "INSERT INTO chat_messages (USER_ID, MESSAGE_TEXT) VALUES ($user_id, '$message_escaped')";
     
     if ($conn->query($query)) {
         $message_id = $conn->insert_id;

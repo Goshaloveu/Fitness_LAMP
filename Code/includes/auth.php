@@ -44,7 +44,7 @@ function loginUser($email, $password) {
     $conn = getDBConnection();
     $email = $conn->real_escape_string($email);
     
-    $query = "SELECT * FROM USERS WHERE EMAIL = '$email'";
+    $query = "SELECT * FROM users WHERE EMAIL = '$email'";
     $result = executeQuery($conn, $query);
     $user = $result->fetch_assoc();
     
@@ -61,7 +61,7 @@ function loginUser($email, $password) {
         // Обновляем время последнего входа
         $conn = getDBConnection();
         $user_id = $user['USER_ID'];
-        $conn->query("UPDATE USERS SET LAST_LOGIN = NOW() WHERE USER_ID = $user_id");
+        $conn->query("UPDATE users SET LAST_LOGIN = NOW() WHERE USER_ID = $user_id");
         closeDBConnection($conn);
         
         return true;
@@ -80,7 +80,7 @@ function registerUser($surname, $name, $patronymic, $email, $password, $phone = 
     
     // Проверка, существует ли уже пользователь с таким email
     $email_check = $conn->real_escape_string($email);
-    $check_query = "SELECT USER_ID FROM USERS WHERE EMAIL = '$email_check'";
+    $check_query = "SELECT USER_ID FROM users WHERE EMAIL = '$email_check'";
     $check_result = executeQuery($conn, $check_query);
     
     if ($check_result->num_rows > 0) {
@@ -95,7 +95,7 @@ function registerUser($surname, $name, $patronymic, $email, $password, $phone = 
     $phone = $conn->real_escape_string($phone);
     $password_hash = password_hash($password, PASSWORD_DEFAULT);
     
-    $query = "INSERT INTO USERS (SURNAME, NAME, PATRONYMIC, EMAIL, PASSWORD_HASH, PHONE, IS_ADMIN) 
+    $query = "INSERT INTO users (SURNAME, NAME, PATRONYMIC, EMAIL, PASSWORD_HASH, PHONE, IS_ADMIN) 
               VALUES ('$surname', '$name', '$patronymic', '$email_check', '$password_hash', '$phone', 0)";
     
     if ($conn->query($query)) {

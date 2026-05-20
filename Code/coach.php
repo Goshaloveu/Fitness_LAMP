@@ -19,8 +19,8 @@ $conn = getDBConnection();
 
 // Получаем информацию о тренере пользователя
 $query = "SELECT t.*, u.TRAINER_ID 
-          FROM USERS u 
-          LEFT JOIN TRAINERS t ON u.TRAINER_ID = t.TRAINER_ID 
+          FROM users u 
+          LEFT JOIN trainers t ON u.TRAINER_ID = t.TRAINER_ID 
           WHERE u.USER_ID = $userId";
 $result = executeQuery($conn, $query);
 $userData = $result->fetch_assoc();

@@ -115,7 +115,7 @@
         echo '<div class="test-result success">✅ Подключение к БД успешно</div>';
         
         // Проверяем наличие новых полей
-        $result = $conn->query("SHOW COLUMNS FROM TRAINERS LIKE 'SYSTEM_PROMPT'");
+        $result = $conn->query("SHOW COLUMNS FROM trainers LIKE 'SYSTEM_PROMPT'");
         if ($result->num_rows > 0) {
             echo '<div class="test-result success">✅ Поле SYSTEM_PROMPT существует</div>';
         } else {
@@ -124,7 +124,7 @@
             echo '<div class="test-result warning">Выполните SQL скрипт: labs/lab11/database_update.sql</div>';
         }
         
-        $result = $conn->query("SHOW COLUMNS FROM TRAINERS LIKE 'AI_ENABLED'");
+        $result = $conn->query("SHOW COLUMNS FROM trainers LIKE 'AI_ENABLED'");
         if ($result->num_rows > 0) {
             echo '<div class="test-result success">✅ Поле AI_ENABLED существует</div>';
         } else {

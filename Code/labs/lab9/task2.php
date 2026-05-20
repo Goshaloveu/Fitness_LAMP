@@ -244,7 +244,7 @@
                 $birthday = $_POST['birthday'];
                 $univ_id = (int)$_POST['univ_id'];
                 
-                $query = "INSERT INTO STUDENT (SURNAME, NAME, STIPEND, KURS, CITY, BIRTHDAY, UNIV_ID) 
+                $query = "INSERT INTO student (SURNAME, NAME, STIPEND, KURS, CITY, BIRTHDAY, UNIV_ID) 
                          VALUES ('$surname', '$name', $stipend, $kurs, '$city', '$birthday', $univ_id)";
                 
                 if ($conn->query($query)) {
@@ -261,7 +261,7 @@
                 $rating = (int)$_POST['rating'];
                 $city = $conn->real_escape_string($_POST['city']);
                 
-                $query = "INSERT INTO UNIVERSITY (UNIV_NAME, RATING, CITY) 
+                $query = "INSERT INTO university (UNIV_NAME, RATING, CITY) 
                          VALUES ('$univ_name', $rating, '$city')";
                 
                 if ($conn->query($query)) {
@@ -280,7 +280,7 @@
                 $birthday = $_POST['birthday'];
                 $univ_id = (int)$_POST['univ_id'];
                 
-                $query = "INSERT INTO LECTURER (SURNAME, NAME, CITY, BIRTHDAY, UNIV_ID) 
+                $query = "INSERT INTO lecturer (SURNAME, NAME, CITY, BIRTHDAY, UNIV_ID) 
                          VALUES ('$surname', '$name', '$city', '$birthday', $univ_id)";
                 
                 if ($conn->query($query)) {
@@ -297,7 +297,7 @@
                 $hour = (int)$_POST['hour'];
                 $semester = (int)$_POST['semester'];
                 
-                $query = "INSERT INTO SUBJECT (SUBJ_NAME, HOUR, SEMESTER) 
+                $query = "INSERT INTO subject (SUBJ_NAME, HOUR, SEMESTER) 
                          VALUES ('$subj_name', $hour, $semester)";
                 
                 if ($conn->query($query)) {
@@ -315,7 +315,7 @@
                 $mark = (int)$_POST['mark'];
                 $exam_date = $_POST['exam_date'];
                 
-                $query = "INSERT INTO EXAM_MARKS (STUD_ID, SUBJ_ID, MARK, EXAM_DATE) 
+                $query = "INSERT INTO exam_marks (STUD_ID, SUBJ_ID, MARK, EXAM_DATE) 
                          VALUES ($stud_id, $subj_id, $mark, '$exam_date')";
                 
                 if ($conn->query($query)) {
@@ -331,7 +331,7 @@
                 $lec_id = (int)$_POST['lec_id'];
                 $subj_id = (int)$_POST['subj_id'];
                 
-                $query = "INSERT INTO SUBJ_LECT (LEC_ID, SUBJ_ID) 
+                $query = "INSERT INTO subj_lect (LEC_ID, SUBJ_ID) 
                          VALUES ($lec_id, $subj_id)";
                 
                 if ($conn->query($query)) {
@@ -348,7 +348,7 @@
                     // Специальная обработка для таблицы с композитным ключом
                     $lec_id = (int)$_POST['lec_id'];
                     $subj_id = (int)$_POST['subj_id'];
-                    $query = "DELETE FROM SUBJ_LECT WHERE LEC_ID = $lec_id AND SUBJ_ID = $subj_id";
+                    $query = "DELETE FROM subj_lect WHERE LEC_ID = $lec_id AND SUBJ_ID = $subj_id";
                     
                     if ($conn->query($query)) {
                         $message = "✅ Связь успешно удалена!";
@@ -467,7 +467,7 @@
                                 <label>Университет *</label>
                                 <select name="univ_id" required>
                                     <?php
-                                    $result = $conn->query("SELECT UNIV_ID, UNIV_NAME, CITY FROM UNIVERSITY ORDER BY UNIV_NAME");
+                                    $result = $conn->query("SELECT UNIV_ID, UNIV_NAME, CITY FROM university ORDER BY UNIV_NAME");
                                     while ($row = $result->fetch_assoc()):
                                     ?>
                                         <option value="<?= $row['UNIV_ID'] ?>"><?= htmlspecialchars($row['UNIV_NAME']) ?> (<?= htmlspecialchars($row['CITY']) ?>)</option>
@@ -483,8 +483,8 @@
                     
                     <h3 style="color: #0277BD; margin: 30px 0 15px;">Список студентов</h3>
                     <?php
-                    $result = $conn->query("SELECT s.*, u.UNIV_NAME FROM STUDENT s 
-                                           LEFT JOIN UNIVERSITY u ON s.UNIV_ID = u.UNIV_ID 
+                    $result = $conn->query("SELECT s.*, u.UNIV_NAME FROM student s 
+                                           LEFT JOIN university u ON s.UNIV_ID = u.UNIV_ID 
                                            ORDER BY s.STUD_ID");
                     ?>
                     <table class="data-table">
@@ -561,7 +561,7 @@
                     </div>
                     
                     <h3 style="color: #0277BD; margin: 30px 0 15px;">Список университетов</h3>
-                    <?php $result = $conn->query("SELECT * FROM UNIVERSITY ORDER BY RATING DESC"); ?>
+                    <?php $result = $conn->query("SELECT * FROM university ORDER BY RATING DESC"); ?>
                     <table class="data-table">
                         <thead>
                             <tr>
@@ -629,7 +629,7 @@
                                 <label>Университет *</label>
                                 <select name="univ_id" required>
                                     <?php
-                                    $result = $conn->query("SELECT UNIV_ID, UNIV_NAME, CITY FROM UNIVERSITY ORDER BY UNIV_NAME");
+                                    $result = $conn->query("SELECT UNIV_ID, UNIV_NAME, CITY FROM university ORDER BY UNIV_NAME");
                                     while ($row = $result->fetch_assoc()):
                                     ?>
                                         <option value="<?= $row['UNIV_ID'] ?>"><?= htmlspecialchars($row['UNIV_NAME']) ?> (<?= htmlspecialchars($row['CITY']) ?>)</option>
@@ -645,8 +645,8 @@
                     
                     <h3 style="color: #0277BD; margin: 30px 0 15px;">Список преподавателей</h3>
                     <?php
-                    $result = $conn->query("SELECT l.*, u.UNIV_NAME FROM LECTURER l 
-                                           LEFT JOIN UNIVERSITY u ON l.UNIV_ID = u.UNIV_ID 
+                    $result = $conn->query("SELECT l.*, u.UNIV_NAME FROM lecturer l 
+                                           LEFT JOIN university u ON l.UNIV_ID = u.UNIV_ID 
                                            ORDER BY l.LEC_ID");
                     ?>
                     <table class="data-table">
@@ -727,7 +727,7 @@
                     </div>
                     
                     <h3 style="color: #0277BD; margin: 30px 0 15px;">Список предметов</h3>
-                    <?php $result = $conn->query("SELECT * FROM SUBJECT ORDER BY SEMESTER, SUBJ_NAME"); ?>
+                    <?php $result = $conn->query("SELECT * FROM subject ORDER BY SEMESTER, SUBJ_NAME"); ?>
                     <table class="data-table">
                         <thead>
                             <tr>
@@ -777,8 +777,8 @@
                                     <option value="">Выберите студента</option>
                                     <?php
                                     $result = $conn->query("SELECT s.STUD_ID, s.SURNAME, s.NAME, u.UNIV_NAME 
-                                                           FROM STUDENT s 
-                                                           LEFT JOIN UNIVERSITY u ON s.UNIV_ID = u.UNIV_ID 
+                                                           FROM student s 
+                                                           LEFT JOIN university u ON s.UNIV_ID = u.UNIV_ID 
                                                            ORDER BY s.SURNAME");
                                     while ($row = $result->fetch_assoc()):
                                     ?>
@@ -795,7 +795,7 @@
                                 <select name="subj_id" required>
                                     <option value="">Выберите предмет</option>
                                     <?php
-                                    $result = $conn->query("SELECT * FROM SUBJECT ORDER BY SUBJ_NAME");
+                                    $result = $conn->query("SELECT * FROM subject ORDER BY SUBJ_NAME");
                                     while ($row = $result->fetch_assoc()):
                                     ?>
                                         <option value="<?= $row['SUBJ_ID'] ?>">
@@ -830,9 +830,9 @@
                     <h3 style="color: #0277BD; margin: 30px 0 15px;">Список оценок</h3>
                     <?php
                     $result = $conn->query("SELECT e.*, s.SURNAME, s.NAME, subj.SUBJ_NAME 
-                                           FROM EXAM_MARKS e 
-                                           LEFT JOIN STUDENT s ON e.STUD_ID = s.STUD_ID 
-                                           LEFT JOIN SUBJECT subj ON e.SUBJ_ID = subj.SUBJ_ID 
+                                           FROM exam_marks e 
+                                           LEFT JOIN student s ON e.STUD_ID = s.STUD_ID 
+                                           LEFT JOIN subject subj ON e.SUBJ_ID = subj.SUBJ_ID 
                                            ORDER BY e.EXAM_DATE DESC");
                     ?>
                     <table class="data-table">
@@ -886,8 +886,8 @@
                                     <option value="">Выберите преподавателя</option>
                                     <?php
                                     $result = $conn->query("SELECT l.*, u.UNIV_NAME 
-                                                           FROM LECTURER l 
-                                                           LEFT JOIN UNIVERSITY u ON l.UNIV_ID = u.UNIV_ID 
+                                                           FROM lecturer l 
+                                                           LEFT JOIN university u ON l.UNIV_ID = u.UNIV_ID 
                                                            ORDER BY l.SURNAME");
                                     while ($row = $result->fetch_assoc()):
                                     ?>
@@ -904,7 +904,7 @@
                                 <select name="subj_id" required>
                                     <option value="">Выберите предмет</option>
                                     <?php
-                                    $result = $conn->query("SELECT * FROM SUBJECT ORDER BY SUBJ_NAME");
+                                    $result = $conn->query("SELECT * FROM subject ORDER BY SUBJ_NAME");
                                     while ($row = $result->fetch_assoc()):
                                     ?>
                                         <option value="<?= $row['SUBJ_ID'] ?>">
@@ -924,9 +924,9 @@
                     <h3 style="color: #0277BD; margin: 30px 0 15px;">Список связей</h3>
                     <?php
                     $result = $conn->query("SELECT sl.*, l.SURNAME, l.NAME, s.SUBJ_NAME 
-                                           FROM SUBJ_LECT sl 
-                                           LEFT JOIN LECTURER l ON sl.LEC_ID = l.LEC_ID 
-                                           LEFT JOIN SUBJECT s ON sl.SUBJ_ID = s.SUBJ_ID 
+                                           FROM subj_lect sl 
+                                           LEFT JOIN lecturer l ON sl.LEC_ID = l.LEC_ID 
+                                           LEFT JOIN subject s ON sl.SUBJ_ID = s.SUBJ_ID 
                                            ORDER BY l.SURNAME");
                     ?>
                     <table class="data-table">
